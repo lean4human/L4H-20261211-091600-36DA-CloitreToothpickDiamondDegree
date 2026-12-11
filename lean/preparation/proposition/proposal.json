@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take $q=2^k$ with $k\\ge 1$. Use the honeycomb lattice",
+      "id": "dyadic-scale",
+      "lean_fragment": "∀ k : ℕ,\n    let q : ℕ := 2 ^ (k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the honeycomb lattice with vertices $A(x,w)$ and $B(x,w)$ for $x,w\\in\\mathbb{Z}$. The neighbors of $A(x,w)$ are $B(x,w)$, $B(x-1,w)$, and $B(x,w-1)$.",
+      "id": "honeycomb-neighbors",
+      "lean_fragment": "let Vertex := Bool × ℤ × ℤ\n  let neighbors : Vertex → List Vertex := fun v =>\n    let x := v.2.1\n    let w := v.2.2\n    if v.1 = true then\n      [(false, x, w), (false, x + 1, w), (false, x, w + 1)]\n    else\n      [(true, x, w), (true, x - 1, w), (true, x, w - 1)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Retain the vertices satisfying\n\n$$x\\ge 1,\\qquad -x\\le w\\le x-1,\\qquad x+|w|\\le q-1,$$\n\nand omit the vertices $A(x,-x)$.",
+      "id": "isolated-diamond-boundary",
+      "lean_fragment": "let inDiamond : ℕ → Vertex → Bool := fun q v =>\n    let x := v.2.1\n    let w := v.2.2\n    decide (1 ≤ x ∧ -x ≤ w ∧ w ≤ x - 1 ∧\n      x + (Int.natAbs w : ℤ) ≤ (q : ℤ) - 1 ∧ (v.1 = true ∨ w ≠ -x))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In this domain the seed $A(1,0)$ is born at age zero, and all other vertices are initially intact.",
+      "id": "initial-seed",
+      "lean_fragment": "(fun v =>\n        if inDiamond q v = true ∧ v.1 = false ∧ v.2.1 = 1 ∧ v.2.2 = 0 then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each step, vertices born at the preceding age propose to all their retained neighbors. An intact vertex becomes born on receiving one proposal, becomes permanently blocked on receiving two or three simultaneous proposals, and otherwise stays intact. Each birth sends proposals only in the next step. Born and blocked vertices ignore all later proposals.",
+      "id": "synchronous-first-touch",
+      "lean_fragment": "(fun _ previous v =>\n        if inDiamond q v = false then 0\n        else if previous v ≠ 0 then 2\n        else\n          let proposals := ((neighbors v).filter (fun u => previous u == 1)).length\n          if proposals = 0 then 0 else if proposals = 1 then 1 else 2)\n      t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the isolated diamond of size $q$, let $b_q(t)$ count the vertices born at age $t$, including the seed at age zero. Its birth polynomial is\n\n$$P_q(z)=\\sum_{t\\ge 0} b_q(t)z^t.$$\n\nDoes the identity\n\n$$\\deg P_q=2q-3$$\n\nhold for every dyadic integer $q\\ge 2$? Equivalently, is there a birth at age $2q-3$ and no birth at any later age in every such diamond?",
+      "id": "birth-polynomial-and-last-age",
+      "lean_fragment": "(∃ v : Vertex, state q (2 * q - 3) v = 1) ∧\n      (∀ (t : ℕ) (v : Vertex), 2 * q - 3 < t → state q t v ≠ 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dc496b50f8b4c7d50e45ddcb87bf05355bb52b42",
+  "reading": {
+    "en": {
+      "contribution": "The source and target express the degree identity through the existence of a birth at twice the diamond size minus three and the absence of births at all later ages. The Lean target gives the local neighbor, boundary and update rules explicitly.",
+      "credit": "Benoît Cloitre posed the degree question, identified the geometric and recursive diamond polynomials, proved the lower bound using the horizontal spine and certified the identity through size two to the power of two hundred sixty-six. Omar E. Pol introduced the underlying V-toothpick sequence.",
+      "motivation": "The diamond birth polynomials encode repeating finite regions in the V-toothpick generating function. The degree question asks for the latest possible birth age in every diamond whose size is a power of two and is at least two.",
+      "statement": "In the isolated diamond of size $q$, let $b_q(t)$ count the vertices born at age $t$, including the seed at age zero. Its birth polynomial is\n\n$$P_q(z)=\\sum_{t\\ge 0} b_q(t)z^t.$$\n\nDoes the identity\n\n$$\\deg P_q=2q-3$$\n\nhold for every dyadic integer $q\\ge 2$? Equivalently, is there a birth at age $2q-3$ and no birth at any later age in every such diamond?",
+      "title": "The degree of the V-toothpick diamond birth polynomial"
+    },
+    "zh": {
+      "contribution": "题面和 Lean 目标都要求在菱形大小的两倍减三的龄期有顶点出生，且往后每个龄期都无顶点出生。Lean 写明了邻接、边界和同步更新规则。",
+      "credit": "Benoît Cloitre 提出了次数问题，证明几何多项式与递归多项式一致，用水平脊线证明了次数下界，并认证了截至二的二百六十六次幂的所有二幂尺度。V 形牙签序列由 Omar E. Pol 提出。",
+      "motivation": "菱形出生多项式记录了 V 形牙签序列生成函数中反复出现的有限区域。次数问题询问每个大小为二的幂且至少为二的菱形在什么龄期最后一次出现出生。",
+      "statement": "在大小为 $q$ 的孤立菱形中，设 $b_q(t)$ 为在龄期 $t$ 出生的顶点数，龄期零的种子也计入。其出生多项式为\n\n$$P_q(z)=\\sum_{t\\ge 0} b_q(t)z^t.$$\n\n对每个二幂整数 $q\\ge 2$，是否都有\n\n$$\\deg P_q=2q-3\\,?$$\n\n等价地，是否每个这样的菱形在龄期 $2q-3$ 都有顶点出生，且此后再无顶点出生？",
+      "title": "V 形牙签序列的菱形出生多项式次数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-091600-36DA-CloitreToothpickDiamondDegree",
+  "review_scope": {
+    "boundary_cases": "The minimum size is two and its final birth age is one. Equation Eight includes the stated equality faces with the A-type negative diagonal excluded.",
+    "correspondence": {
+      "conclusion": "For each size there is a birth at twice the size minus three, and no vertex is born at any later age. This is the positive universal degree identity.",
+      "correspondence": "The Boolean tag and two integer coordinates model the honeycomb vertices. Natural-number recursion implements the local clock, and membership and newly born state select exactly the geometric births.",
+      "definitions": "Definition Three specifies the honeycomb model and first-touch rule. Equation Eight specifies the diamond. Proposition Eleven identifies its birth polynomial with the Definition Six recursion.",
+      "hypotheses": "The diamond size is a power of two at least two. Growth begins from the translated A seed, runs synchronously, and counts proposals and births only within the retained region.",
+      "reviewer": "site-review-R8GOmHX6TnfqJgv6eGVd0CrJgPI3Zy-frQL_8F1jYbU",
+      "scope": "The target covers the entire dyadic diamond family. Section Nine also records a sufficient direct-cone degree identity and separately asks about prefix corrections of the kernel.",
+      "source_statement": "Section Nine of Benoît Cloitre’s On the V-toothpick sequence asks whether the diamond polynomial degree always equals twice the dyadic size minus three. Definition Six already records the identity as open in general."
+    },
+    "dependencies": "The target imports the standard mathematical library and directly encodes the isolated dynamics. The paper’s Proposition Eleven justifies the bridge between the geometric definition and the recursive polynomial.",
+    "domains": "A vertex has one of two types and two integer coordinates. The size and the age are natural numbers. The allowed domain at each size is finite.",
+    "nonvacuity": "There is a seed in each allowed domain. Its birth gives the polynomial constant coefficient one, and the terminal-age existential requires a birth at the claimed age.",
+    "preparer": "site-publication-dc496b50f8b4c7d50e45ddcb87bf05355bb52b42",
+    "reviewer": "site-review-R8GOmHX6TnfqJgv6eGVd0CrJgPI3Zy-frQL_8F1jYbU",
+    "source_sha256": "93f130848f79d241f1cf67069f6903c599cc688a0559d455e72d5263beb34366",
+    "target_digest": "6f52d711ef0ac1c8facbd0d7db50e954dc95f350dcb6465a6c58b6ee877553a2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benoît Cloitre"
+    ],
+    "locator": "Section Nine, page thirty, the paragraph on degree identities. For the diamond see Definition Six in Section Two, and Equation Eight and Proposition Eleven in Section Three.",
+    "path": "README.md",
+    "prior_credit": "Benoît Cloitre posed the problem, proved the degree lower bound along the horizontal spine, and certified a finite range in Appendix A.",
+    "revision": "dc496b50f8b4c7d50e45ddcb87bf05355bb52b42",
+    "sha256": "93f130848f79d241f1cf67069f6903c599cc688a0559d455e72d5263beb34366"
+  },
+  "source_digest": "93f130848f79d241f1cf67069f6903c599cc688a0559d455e72d5263beb34366",
+  "sources": {
+    "README.md": {
+      "sha256": "93f130848f79d241f1cf67069f6903c599cc688a0559d455e72d5263beb34366"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Vertex := Bool × ℤ × ℤ\n  let neighbors : Vertex → List Vertex := fun v =>\n    let x := v.2.1\n    let w := v.2.2\n    if v.1 = true then\n      [(false, x, w), (false, x + 1, w), (false, x, w + 1)]\n    else\n      [(true, x, w), (true, x - 1, w), (true, x, w - 1)]\n  let inDiamond : ℕ → Vertex → Bool := fun q v =>\n    let x := v.2.1\n    let w := v.2.2\n    decide (1 ≤ x ∧ -x ≤ w ∧ w ≤ x - 1 ∧\n      x + (Int.natAbs w : ℤ) ≤ (q : ℤ) - 1 ∧ (v.1 = true ∨ w ≠ -x))\n  let state : ℕ → ℕ → Vertex → ℕ := fun q t =>\n    Nat.rec (motive := fun _ => Vertex → ℕ)\n      (fun v =>\n        if inDiamond q v = true ∧ v.1 = false ∧ v.2.1 = 1 ∧ v.2.2 = 0 then 1 else 0)\n      (fun _ previous v =>\n        if inDiamond q v = false then 0\n        else if previous v ≠ 0 then 2\n        else\n          let proposals := ((neighbors v).filter (fun u => previous u == 1)).length\n          if proposals = 0 then 0 else if proposals = 1 then 1 else 2)\n      t\n  ∀ k : ℕ,\n    let q : ℕ := 2 ^ (k + 1)\n    (∃ v : Vertex, state q (2 * q - 3) v = 1) ∧\n      (∀ (t : ℕ) (v : Vertex), 2 * q - 3 < t → state q t v ≠ 1)\n",
+    "state": "preparing",
+    "target_digest": "6f52d711ef0ac1c8facbd0d7db50e954dc95f350dcb6465a6c58b6ee877553a2"
+  },
+  "target_id": "proposition"
+}

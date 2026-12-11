@@ -24,6 +24,30 @@
           "value": "若等式成立，就能确定构成 V 形牙签序列生成函数的菱形在所有二幂尺度上的最后出生龄期。"
         }
       },
+      "review": {
+        "boundary_cases": "The minimum size is two and its final birth age is one. Equation Eight includes the stated equality faces with the A-type negative diagonal excluded.",
+        "correspondence": {
+          "conclusion": "For each size there is a birth at twice the size minus three, and no vertex is born at any later age. This is the positive universal degree identity.",
+          "correspondence": "The Boolean tag and two integer coordinates model the honeycomb vertices. Natural-number recursion implements the local clock, and membership and newly born state select exactly the geometric births.",
+          "definitions": "Definition Three specifies the honeycomb model and first-touch rule. Equation Eight specifies the diamond. Proposition Eleven identifies its birth polynomial with the Definition Six recursion.",
+          "hypotheses": "The diamond size is a power of two at least two. Growth begins from the translated A seed, runs synchronously, and counts proposals and births only within the retained region.",
+          "reviewer": "site-review-R8GOmHX6TnfqJgv6eGVd0CrJgPI3Zy-frQL_8F1jYbU",
+          "scope": "The target covers the entire dyadic diamond family. Section Nine also records a sufficient direct-cone degree identity and separately asks about prefix corrections of the kernel.",
+          "source_statement": "Section Nine of Benoît Cloitre’s On the V-toothpick sequence asks whether the diamond polynomial degree always equals twice the dyadic size minus three. Definition Six already records the identity as open in general."
+        },
+        "dependencies": "The target imports the standard mathematical library and directly encodes the isolated dynamics. The paper’s Proposition Eleven justifies the bridge between the geometric definition and the recursive polynomial.",
+        "domains": "A vertex has one of two types and two integer coordinates. The size and the age are natural numbers. The allowed domain at each size is finite.",
+        "evidence": {
+          "audit_sha256": "2ca785fa348b9d5e0f80d8cfc966a27aed7e7d2a7d923caf456e739ddf93aa46",
+          "owner_pull_request": 1,
+          "proposal_sha256": "19350e06f7dbade0d1711abb4b4b17cbd3a713fe9eead12efbf4195d0501a32f"
+        },
+        "nonvacuity": "There is a seed in each allowed domain. Its birth gives the polynomial constant coefficient one, and the terminal-age existential requires a birth at the claimed age.",
+        "preparer": "site-publication-dc496b50f8b4c7d50e45ddcb87bf05355bb52b42",
+        "reviewer": "site-review-R8GOmHX6TnfqJgv6eGVd0CrJgPI3Zy-frQL_8F1jYbU",
+        "source_sha256": "93f130848f79d241f1cf67069f6903c599cc688a0559d455e72d5263beb34366",
+        "target_digest": "6f52d711ef0ac1c8facbd0d7db50e954dc95f350dcb6465a6c58b6ee877553a2"
+      },
       "source": {
         "authors": [
           "Benoît Cloitre"
@@ -34,7 +58,7 @@
         "revision": "dc496b50f8b4c7d50e45ddcb87bf05355bb52b42",
         "sha256": "93f130848f79d241f1cf67069f6903c599cc688a0559d455e72d5263beb34366"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6f52d711ef0ac1c8facbd0d7db50e954dc95f350dcb6465a6c58b6ee877553a2"
     }
   }
