@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero value of the Lean index yields size two, the smallest diamond. The size-one case lies outside the source domain.",
+      "clause": "dyadic-scale",
+      "conclusion": "Both parts of the last-birth condition must hold at every allowed size. The use of a universal binder preserves the question about all sizes.",
+      "definitions": "The paper calls powers of two dyadic. The index of the diamond polynomial is its size, and Lean computes the size as a natural-number power.",
+      "dependencies": "Definition Six provides the index range. The final question in Section Nine uses that same diamond polynomial family.",
+      "hypotheses": "The exponent starts at one in the manuscript and in Definition Six. Lean achieves the same restriction by adding one to the universally quantified index.",
+      "nonvacuity": "The sequence of allowed sizes starts with two and four and continues through arbitrarily large powers of two.",
+      "quantifiers": "Every natural number indexing the Lean target yields a positive exponent. Every positive integer exponent is reached in this way.",
+      "scope_and_credit": "Cloitre poses the degree identity over the entire dyadic family. The finite range in Appendix A does not restrict the target quantifier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative coordinates belong to the ambient lattice. The subsequent domain predicate decides whether a specific listed neighbor participates.",
+      "clause": "honeycomb-neighbors",
+      "conclusion": "The A branch has the three listed offsets. The B branch reverses those offsets, so counting a vertex’s neighbors also counts incoming proposals.",
+      "definitions": "The Boolean tag is false for the A type and true for the B type. The second integer coordinate is the paper’s translated vertical coordinate.",
+      "dependencies": "Section Two gives the two adjacency lists. The vertical translation used to obtain Equation Eight preserves every offset in those lists.",
+      "hypotheses": "Before imposing the diamond boundary, each type has exactly the three neighbors determined by the honeycomb offsets on the opposite type.",
+      "nonvacuity": "At the seed, the opposite type with identical coordinates is a neighbor and participates even in the smallest allowed diamond.",
+      "quantifiers": "Both integer coordinates are arbitrary in the ambient honeycomb lattice. The adjacency rule applies to both values of the vertex type.",
+      "scope_and_credit": "The honeycomb model follows Cloitre’s paper. The source credits Omar E. Pol with introducing the V-toothpick sequence itself.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequalities include their equality faces except for the stated A-type diagonal. The seed is inside, and vertices outside have zero state at every age.",
+      "clause": "isolated-diamond-boundary",
+      "conclusion": "The Boolean test enforces all three non-strict bounds. The final disjunction permits a B vertex on the negative diagonal and excludes an A vertex there.",
+      "definitions": "The retained region consists of the three simultaneous bounds in Equation Eight, with the A type removed on the negative diagonal.",
+      "dependencies": "Equation Eight follows the translation of the region in Equation Seven. The frozen target uses isolated growth on the resulting region.",
+      "hypotheses": "The size is at least two. The integer absolute value is evaluated before comparison with the size minus one, with both sides compared as integers.",
+      "nonvacuity": "Both colors at coordinates one and zero survive the domain test at size two. The region is finite because the size bounds both integer coordinates.",
+      "quantifiers": "For each allowed size, the predicate determines membership for every integer coordinate pair and each of the two vertex types.",
+      "scope_and_credit": "This is Cloitre’s diamond for the degree question. His truncated triangles and cones are separate regions used elsewhere in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size two the same seed meets the upper size bound exactly. Its birth contributes to the constant coefficient of the polynomial.",
+      "clause": "initial-seed",
+      "conclusion": "The initial clause produces a unique current birth at the seed and leaves every other retained vertex intact.",
+      "definitions": "The seed has the A tag and integer coordinates one and zero. State one records a birth at the current age.",
+      "dependencies": "Definition Three fixes the zero-age initialization. Equation Eight and the spine schedule in Proposition Eleven identify the translated seed.",
+      "hypotheses": "For every allowed size the seed meets the diamond bounds and is off the excluded diagonal. The initialization explicitly checks membership.",
+      "nonvacuity": "The seed gives a birth for every admissible size, so the birth polynomial has constant coefficient one and has a well-defined degree.",
+      "quantifiers": "At age zero exactly the seed is newly born. The initial state is zero for every other vertex in the ambient lattice.",
+      "scope_and_credit": "The formalization uses Cloitre’s isolated diamond clock, which begins at zero at the translated seed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An exterior neighbor can never contribute a proposal. At any age having no new births the next age likewise has none, since only new births emit.",
+      "clause": "synchronous-first-touch",
+      "conclusion": "Zero proposals preserve intactness, one creates a birth, and multiple proposals block the recipient. Existing nonzero states retire to an inactive state.",
+      "definitions": "The state distinguishes intact, newly born, and permanently inactive. Previously born and blocked vertices have identical future behavior once their chance to emit has passed.",
+      "dependencies": "Definition Three specifies simultaneous first touch and a single emission per birth. The symmetry of the recorded honeycomb offsets permits counting senders by filtering neighbors.",
+      "hypotheses": "Only retained intact recipients can change upon proposals. Distinct neighbors generate at most three proposals, and exterior vertices always have zero state.",
+      "nonvacuity": "At size two the unique retained neighbor of the seed receives its first proposal at age one and is born at that age.",
+      "quantifiers": "Each successor age updates every vertex from the same preceding configuration. A proposal is counted once for each neighbor newly born in that configuration.",
+      "scope_and_credit": "This step formalizes the rule of Definition Three. The state labels keep precisely the birth and inactivity information needed for Cloitre’s question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For size two the proposed age is one, in agreement with the polynomial one plus the variable in Definition Six. For all allowed sizes the subtraction is nonnegative.",
+      "clause": "birth-polynomial-and-last-age",
+      "conclusion": "A birth at twice the size minus three gives a nonzero coefficient at that age. Absence of any later birth forces every higher coefficient to vanish, yielding the degree identity in both directions.",
+      "definitions": "The coefficient at a given age counts its births, including the seed at age zero. Proposition Eleven identifies the geometric polynomial with the recursively defined polynomial.",
+      "dependencies": "The geometric identification uses Proposition Eleven. The horizontal spine supplies the lower bound, and Appendix A certifies a finite range of the upper bound.",
+      "hypotheses": "A finite domain and the one-time birth rule give finitely many births. The seed makes the polynomial nonzero, so its degree is the largest occupied age.",
+      "nonvacuity": "The existential conjunct requires a real birth at the claimed terminal age. The universal conjunct separately excludes births at higher ages.",
+      "quantifiers": "For each admissible size there must exist one vertex born at the proposed age, and every vertex at each strictly later natural-number age must fail to be a new birth.",
+      "scope_and_credit": "Cloitre states the degree question in Section Nine and proves the lower bound and the finite certification. The all-size upper bound remains open in the fixed material.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "19350e06f7dbade0d1711abb4b4b17cbd3a713fe9eead12efbf4195d0501a32f",
+  "repository": "lean4human/L4H-20261211-091600-36DA-CloitreToothpickDiamondDegree",
+  "reviewer_operation": "site-review-R8GOmHX6TnfqJgv6eGVd0CrJgPI3Zy-frQL_8F1jYbU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed paper poses the full dyadic diamond degree identity in Section Nine, with its range in Definition Six. Equation Eight and Definition Three fix the region and isolated dynamics. Proposition Eleven identifies its recursive polynomial with the birth-count polynomial. Both the existence of a birth at the prescribed age and the absence of every later birth are present in the Lean proposition. The seed ensures that the degree has its ordinary nonzero-polynomial meaning. These clauses cover the entire original question and retain Cloitre’s credit for the lower bound and finite certification.",
+  "source_digest": "93f130848f79d241f1cf67069f6903c599cc688a0559d455e72d5263beb34366",
+  "target_id": "proposition"
+}
