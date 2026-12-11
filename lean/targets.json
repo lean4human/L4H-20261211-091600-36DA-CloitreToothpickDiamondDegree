@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-091600-36DA-CloitreToothpickDiamondDegree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In the isolated diamond of size $q$, let $b_q(t)$ count the vertices born at age $t$, including the seed at age zero. Its birth polynomial is\n\n$$P_q(z)=\\sum_{t\\ge 0} b_q(t)z^t.$$\n\nDoes the identity\n\n$$\\deg P_q=2q-3$$\n\nhold for every dyadic integer $q\\ge 2$? Equivalently, is there a birth at age $2q-3$ and no birth at any later age in every such diamond?",
+          "title": "The degree of the V-toothpick diamond birth polynomial",
+          "value": "It would determine the exact last birth age at every dyadic size in the diamonds that appear in the generating function for the V-toothpick sequence."
+        },
+        "zh": {
+          "statement": "在大小为 $q$ 的孤立菱形中，设 $b_q(t)$ 为在龄期 $t$ 出生的顶点数，龄期零的种子也计入。其出生多项式为\n\n$$P_q(z)=\\sum_{t\\ge 0} b_q(t)z^t.$$\n\n对每个二幂整数 $q\\ge 2$，是否都有\n\n$$\\deg P_q=2q-3\\,?$$\n\n等价地，是否每个这样的菱形在龄期 $2q-3$ 都有顶点出生，且此后再无顶点出生？",
+          "title": "V 形牙签序列的菱形出生多项式次数",
+          "value": "若等式成立，就能确定构成 V 形牙签序列生成函数的菱形在所有二幂尺度上的最后出生龄期。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benoît Cloitre"
+        ],
+        "locator": "Section Nine, page thirty, the paragraph on degree identities. For the diamond see Definition Six in Section Two, and Equation Eight and Proposition Eleven in Section Three.",
+        "path": "README.md",
+        "prior_credit": "Benoît Cloitre posed the problem, proved the degree lower bound along the horizontal spine, and certified a finite range in Appendix A.",
+        "revision": "dc496b50f8b4c7d50e45ddcb87bf05355bb52b42",
+        "sha256": "93f130848f79d241f1cf67069f6903c599cc688a0559d455e72d5263beb34366"
+      },
+      "state": "preparing",
+      "target_digest": "6f52d711ef0ac1c8facbd0d7db50e954dc95f350dcb6465a6c58b6ee877553a2"
+    }
+  }
 }
